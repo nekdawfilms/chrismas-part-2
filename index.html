@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrismas Part 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #063d30; --ink: #ffffff; --accent: #f0d9a0; --cover: transparent; --row: 260px; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'Raleway', Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+#cover { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: var(--cover); overflow: hidden; }
+.brand { font-size: 11px; letter-spacing: .25em; }
+.joy { display: flex; align-items: center; font: clamp(110px, 27vw, 300px)/1 'Abril Fatface', Georgia, serif; color: var(--accent); }
+.joy span { position: relative; z-index: 1; }
+.joy img { width: .74em; height: .74em; border-radius: 50%; object-fit: cover; margin: 0 -.09em; }
+.date { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+h1 { font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(24px, 3.2vw, 38px); letter-spacing: .04em; text-transform: uppercase; max-width: 14em; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn { padding: 11px 18px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.btn.red { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.spark { position: absolute; color: var(--accent); animation: twinkle 3s ease-in-out infinite; pointer-events: none; }
+@keyframes twinkle { 50% { opacity: .15; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .spark { animation: none; } html { scroll-behavior: auto; } }
+
+header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; background: color-mix(in srgb, var(--bg) 96%, transparent); }
+header h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+header p { font-size: 9px; letter-spacing: .2em; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+header nav { display: flex; gap: 6px; }
+header nav > * { display: grid; place-items: center; width: 36px; height: 36px; }
+svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+/* justified rows: each photo grows in proportion to its aspect ratio */
+#grid { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 40px; }
+#grid::after { content: ''; flex-grow: 1000; }
+.ph { position: relative; flex: var(--r) 1 calc(var(--r) * var(--row)); aspect-ratio: var(--r); cursor: zoom-in; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph:hover img { filter: brightness(.85); }
+
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 56px 12px; background: var(--bg); }
+dialog[open] { display: grid; place-items: center; grid-template: minmax(0,1fr) / minmax(0,1fr); }
+dialog img { max-width: 100%; max-height: 100%; min-height: 0; }
+dialog .bar { position: fixed; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 13px; }
+dialog button, dialog a { padding: 8px 12px; }
+#close { position: fixed; top: 8px; right: 12px; font-size: 24px; }
+@media (max-width: 600px) { :root { --row: 130px; } }
+.avatar { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
+@media (max-width: 600px) { .avatar { width: 48px; height: 48px; } }
+/* pop up each time it scrolls into view */
+.js .pop { opacity: 0; }
+.js .pop.in { animation: pop .7s cubic-bezier(.2,1.6,.4,1) both; animation-delay: var(--d, 0s); }
+@keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .pop { opacity: 1; } .js .pop.in { animation: none; } }
+/* only the photo moves; the background and buttons just fade */
+dialog { background: transparent; transition: background-color .3s ease; }
+dialog::backdrop { background: transparent; }
+dialog.lit { background: var(--bg); }
+dialog #close, dialog .bar { opacity: 0; transition: opacity .3s ease; }
+dialog.lit #close, dialog.lit .bar { opacity: 1; }
+#big, .ghost { width: 100%; height: 100%; max-width: 1200px; max-height: 1200px; object-fit: contain; will-change: transform; }
+dialog > img { grid-area: 1 / 1; }
+#close, dialog .bar { z-index: 1; }
+dialog { overflow: hidden; touch-action: pinch-zoom; color: var(--ink); }
+dialog .bar, #close { font-weight: 700; }
+.joy { font-size: clamp(60px, 14.8vw, 280px); }
+.joy img { width: .5em; height: .8em; border-radius: 6px; margin: 0 .03em; }
+.avatar, .brand, .date, #cover h1, .btns { position: relative; z-index: 2; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, #0f7a5c, #063d30); }
+#gallery header { background: linear-gradient(180deg, #0f7a5c, #063d30) top / 100% 100vh no-repeat fixed; }
+.joy { font-size: min(280px, 14.1vw); }
+@media (max-width: 600px) { .joy { font-size: 12.8vw; } }
+.joy img { width: 0.5em; height: 0.8em; margin: 0 0.03em; flex: none; --corner: 0.02em; border-radius: var(--corner, 6px); object-position: 50% 50%; rotate: 0deg; }
+#cover h1 { font-size: clamp(24px, 3.2vw, 38px); overflow-wrap: anywhere; }
+#cover { gap: 18px; }
+.avatar { width: 72px; height: 72px; border-radius: 14%; }
+@media (max-width: 600px) { .avatar { width: 48px; height: 48px; } }
+.btn { border-radius: 0px; }
+#cover .btn { font-size: 11.0px; padding: 11.0px 18.0px; }
+#cover .brand { font-size: 11.0px; }
+#cover .date { font-size: 12.0px; }
+:root { --row: 260px; }
+@media (max-width: 600px) { :root { --row: 130px; } }
+#grid { gap: 4px; }
+.ph { border-radius: 0px; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <span class="spark" style="left:8%;top:4%;font-size:28px;animation-delay:0s">✦</span><span class="spark" style="left:3%;top:56%;font-size:30px;animation-delay:0.7s">✦</span><span class="spark" style="left:12%;top:66%;font-size:34px;animation-delay:1.4s">✦</span><span class="spark" style="left:6%;top:30%;font-size:18px;animation-delay:2s">✦</span><span class="spark" style="right:7%;top:9%;font-size:16px;animation-delay:1s">✦</span><span class="spark" style="right:14%;top:74%;font-size:26px;animation-delay:2.4s">✦</span>
+  <img class="avatar pop" src="images/avatar.jpg" alt="">
+  <p class="brand pop" style="--d:.1s">NEKDAW FILMS</p>
+  <div style="--d:.2s" class="joy pop" role="img" aria-label="Christmas"><span>CHR</span><img src="images/large/nekdaw_films-57.jpg" alt=""><span>STMAS</span></div>
+  <p class="date pop" style="--d:.3s">December 23, 2026</p>
+  <h1 class="pop" style="--d:.4s">Chrismas Part 2</h1>
+  <div class="btns pop" style="--d:.5s">
+    <a class="btn" href="#gallery">View gallery</a>
+    <a class="btn red" href="https://github.com/nekdawfilms/chrismas-part-2/releases/download/v1/chrismas-part-2-part1.zip">Download part 1 (500 MB)</a>
+    <a class="btn red" href="https://github.com/nekdawfilms/chrismas-part-2/releases/download/v1/chrismas-part-2-part2.zip">Download part 2 (146 MB)</a>
+  </div>
+</section>
+
+<main id="gallery">
+  <header>
+    <div class="pop"><h2>Chrismas Part 2</h2><p>NEKDAW FILMS</p></div>
+    <nav>
+      <a href="#cover" title="Download all" aria-label="Download all"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+      <button id="share" title="Share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-6 0-9 2-11 6 0-7 4-11 11-11z"/></svg></button>
+      <button id="play" title="Slideshow" aria-label="Slideshow"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    </nav>
+  </header>
+  <div id="grid"></div>
+</main>
+
+<dialog id="box" aria-label="Photo viewer">
+  <button id="close" aria-label="Close">×</button>
+  <img id="big" alt="">
+  <div class="bar">
+    <button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button>
+    <a id="dl" download>Download full resolution</a>
+  </div>
+</dialog>
+
+<script>
+// [file name, aspect ratio]
+const P = [["nekdaw_films-144",1.5],["nekdaw_films-167",1.5],["nekdaw_films-118",0.667],["nekdaw_films-40 (2)",1.5],["nekdaw_films-250",1.5],["nekdaw_films-62 (2)",1.5],["nekdaw_films-260",0.667],["nekdaw_films-161",1.5],["nekdaw_films-182",0.667],["nekdaw_films-51 (2)",1.5],["nekdaw_films-262",0.667],["nekdaw_films-255",1.5],["nekdaw_films-33 (2)",0.667],["nekdaw_films-220",1.5],["nekdaw_films-47",1.5],["nekdaw_films-139",1.5],["nekdaw_films-90",0.667],["nekdaw_films-169",1.5],["nekdaw_films-49 (2)",0.667],["nekdaw_films-12",0.667],["nekdaw_films-70 (2)",1.5],["nekdaw_films-38",0.667],["nekdaw_films-85 (2)",1.5],["nekdaw_films-173",0.667],["nekdaw_films-236",1.5],["nekdaw_films-93 (2)",1.5],["nekdaw_films-28 - Copy",0.667],["nekdaw_films-114",0.667],["nekdaw_films-219",1.5],["nekdaw_films-121",0.667],["nekdaw_films-71 (2)",1.5],["nekdaw_films-270",0.667],["nekdaw_films-63",0.667],["nekdaw_films-55 (2)",0.667],["nekdaw_films-40",1.5],["nekdaw_films-106",0.667],["nekdaw_films-132",1.5],["nekdaw_films-247",0.667],["nekdaw_films-26-2",1.5],["nekdaw_films-32 (2)",1.5],["nekdaw_films-58",0.667],["nekdaw_films-79",0.667],["nekdaw_films-258",0.667],["nekdaw_films-55",1.5],["nekdaw_films-134",1.5],["nekdaw_films-88",0.667],["nekdaw_films-6",1.5],["nekdaw_films-50",1.5],["nekdaw_films-111",0.667],["nekdaw_films-28 (2)",1.5],["nekdaw_films-103 (2)",1.5],["nekdaw_films-99",0.667],["nekdaw_films-120",0.667],["nekdaw_films-125",0.667],["nekdaw_films-112 (2)",1.5],["nekdaw_films-126",0.667],["nekdaw_films-71",0.667],["nekdaw_films-146",1.5],["nekdaw_films-178",1.5],["nekdaw_films-234",1.5],["nekdaw_films-94 (2)",1.5],["nekdaw_films-110 (2)",1.5],["nekdaw_films-35 (2)",0.667],["nekdaw_films-78",0.667],["nekdaw_films-186",0.667],["nekdaw_films-101",0.667],["nekdaw_films-27 (2)",1.5],["nekdaw_films-36 (2)",0.667],["nekdaw_films-160",1.5],["nekdaw_films-3",1.5],["nekdaw_films-89 - Copy",0.667],["nekdaw_films-243",1.5],["nekdaw_films-44",1.5],["nekdaw_films-46",1.5],["nekdaw_films-82",0.667],["nekdaw_films-204",1.5],["nekdaw_films-11",0.667],["nekdaw_films-251",1.5],["nekdaw_films-72 (2)",1.5],["nekdaw_films-98 (2)",1.5],["nekdaw_films-221",1.5],["nekdaw_films-23-2",0.667],["nekdaw_films-264",1.5],["nekdaw_films-149",1.5],["nekdaw_films-209",1.5],["nekdaw_films-66-2",0.667],["nekdaw_films-112",0.667],["nekdaw_films-224",1.5],["nekdaw_films-97 (2)",0.667],["nekdaw_films-80",0.667],["nekdaw_films-20 (2)",1.5],["nekdaw_films-62",0.667],["nekdaw_films-49",1.5],["nekdaw_films-48 (2)",1.5],["nekdaw_films-76",0.667],["nekdaw_films-45",1.5],["nekdaw_films-208",1.5],["nekdaw_films-92 (2)",1.5],["nekdaw_films-58 (2)",1.5],["nekdaw_films-103",0.667],["nekdaw_films-105 (2)",1.5],["nekdaw_films-20",1.5],["nekdaw_films-31 (2)",1.5],["nekdaw_films-113 (2)",1.5],["nekdaw_films-96",0.667],["nekdaw_films-128",0.667],["nekdaw_films-83 (2)",1.5],["nekdaw_films-238",1.5],["nekdaw_films-162",1.5],["nekdaw_films-248",1.5],["nekdaw_films-130",1.5],["nekdaw_films-249",1.5],["nekdaw_films-69 (2)",0.667],["nekdaw_films-108",0.667],["nekdaw_films-257",0.667],["nekdaw_films-56 (2)",1.5],["nekdaw_films-12 - Copy",0.667],["nekdaw_films-197",0.667],["nekdaw_films-237",1.5],["nekdaw_films-4",1.5],["nekdaw_films-34 (2)",0.667],["nekdaw_films-165",1.5],["nekdaw_films-16-2",1.5],["nekdaw_films-75",0.667],["nekdaw_films-177",1.5],["nekdaw_films-211",1.5],["nekdaw_films-78 (2)",0.667],["nekdaw_films-43 (2)",0.667],["nekdaw_films-45 (2)",0.667],["nekdaw_films-13-2",1.5],["nekdaw_films-34",1.5],["nekdaw_films-158",1.5],["nekdaw_films-25-2",1.5],["nekdaw_films-110",0.667],["nekdaw_films-195",0.667],["nekdaw_films-156",1.5],["nekdaw_films-30 (2)",1.5],["nekdaw_films-154",1.5],["nekdaw_films-254",1.5],["nekdaw_films-170",1.5],["nekdaw_films-7 (2)",1.5],["nekdaw_films-201",1.5],["nekdaw_films-242",1.5],["nekdaw_films-140",1.5],["nekdaw_films-101 (2)",1.5],["nekdaw_films-85",0.667],["nekdaw_films-147",1.5],["nekdaw_films-27",1.5],["nekdaw_films-215",1.5],["nekdaw_films-47 (2)",1.5],["nekdaw_films-111 (2)",1.5],["nekdaw_films-38 (2)",0.667],["nekdaw_films-246",0.667],["nekdaw_films-217",1.5],["nekdaw_films-42 (2)",0.667],["nekdaw_films-133",1.5],["nekdaw_films-80 (2)",0.667],["nekdaw_films-89 (2)",1.5],["nekdaw_films-119",0.667],["nekdaw_films-33",1.5],["nekdaw_films-19-2",1.5],["nekdaw_films-181",0.667],["nekdaw_films-152",1.5],["nekdaw_films-73 (2)",1.5],["nekdaw_films-39 (2)",1.5],["nekdaw_films-4 (2)",1.5],["nekdaw_films-72",0.667],["nekdaw_films-50 (2)",1.5],["nekdaw_films-69",0.667],["nekdaw_films-202",1.5],["nekdaw_films-155",1.5],["nekdaw_films-142",1.5],["nekdaw_films-225",1.5],["nekdaw_films-63 (2)",1.5],["nekdaw_films-84",0.667],["nekdaw_films-51",1.5],["nekdaw_films-122",0.667],["nekdaw_films-75 (2)",1.5],["nekdaw_films-138",1.5],["nekdaw_films-1-2",1.5],["nekdaw_films-190",0.667],["nekdaw_films-53 (2)",1.5],["nekdaw_films-265",1.5],["nekdaw_films-189",0.667],["nekdaw_films-67-2",0.667],["nekdaw_films-86",0.667],["nekdaw_films-15-2",1.5],["nekdaw_films-52 (2)",1.5],["nekdaw_films-65",0.667],["nekdaw_films-223",1.5],["nekdaw_films-98",0.667],["nekdaw_films-81",0.667],["nekdaw_films-214",1.5],["nekdaw_films-74 (2)",1.5],["nekdaw_films-123",0.667],["nekdaw_films-96 (2)",1.5],["nekdaw_films-37",1.5],["nekdaw_films-3 (2)",1.5],["nekdaw_films-263",0.667],["nekdaw_films-61 (2)",1.5],["nekdaw_films-1 - Copy",0.667],["nekdaw_films-5",0.667],["nekdaw_films-137",1.5],["nekdaw_films-240",1.5],["nekdaw_films-22-2",1.5],["nekdaw_films-184",0.667],["nekdaw_films-56",1.5],["nekdaw_films-44 (2)",0.667],["nekdaw_films-131",1.5],["nekdaw_films-216",1.5],["nekdaw_films-203",1.5],["nekdaw_films-222",1.5],["nekdaw_films-108 (2)",0.667],["nekdaw_films-59",0.667],["nekdaw_films-129",1.5],["nekdaw_films-153",1.5],["nekdaw_films-102 (2)",1.5],["nekdaw_films-57 (2)",1.5],["nekdaw_films-105",0.667],["nekdaw_films-145",1.5],["nekdaw_films-136",1.5],["nekdaw_films-100 (2)",1.5],["nekdaw_films-252",1.5],["nekdaw_films-174",1.5],["nekdaw_films-135",1.5],["nekdaw_films-65 (2)",1.5],["nekdaw_films-166",1.5],["nekdaw_films-12 (2)",1.5],["nekdaw_films-116",0.667],["nekdaw_films-148",1.5],["nekdaw_films-233",1.5],["nekdaw_films-180",0.667],["nekdaw_films-244",0.667],["nekdaw_films-150",1.5],["nekdaw_films-163",1.5],["nekdaw_films-86 (2)",1.5],["nekdaw_films-94",0.667],["nekdaw_films-107 (2)",0.667],["nekdaw_films-267",1.5],["nekdaw_films-253",1.5],["nekdaw_films-91 (2)",1.5],["nekdaw_films-241",1.5],["nekdaw_films-10",1.5],["nekdaw_films-176",1.5],["nekdaw_films-82 (2)",1.5],["nekdaw_films-30",1.5],["nekdaw_films-74",0.667],["nekdaw_films-59 (2)",1.5],["nekdaw_films-70",0.667],["nekdaw_films-100",0.667],["nekdaw_films-104",0.667],["nekdaw_films-102",0.667],["nekdaw_films-256",1.5],["nekdaw_films-235",1.5],["nekdaw_films-141",1.5],["nekdaw_films-95",0.667],["nekdaw_films-191",1.5],["nekdaw_films-261",0.667],["nekdaw_films-52",0.667],["nekdaw_films-268",1.5],["nekdaw_films-151",1.5],["nekdaw_films-31",1.5],["nekdaw_films-172",0.667],["nekdaw_films-41-2",0.667],["nekdaw_films-200",1.5],["nekdaw_films-90 (2)",1.5],["nekdaw_films-91",0.667],["nekdaw_films-97",0.667],["nekdaw_films-76 (2)",1.5],["nekdaw_films-259",0.667],["nekdaw_films-64 (2)",1.5],["nekdaw_films-61",0.667],["nekdaw_films-245",0.667],["nekdaw_films-77 (2)",0.667],["nekdaw_films-9-2",1.5],["nekdaw_films-18-2",1.5],["nekdaw_films-60",0.667],["nekdaw_films-109",0.667],["nekdaw_films-188",0.667],["nekdaw_films-5 (2)",0.667],["nekdaw_films-21",1.5],["nekdaw_films-124",0.667],["nekdaw_films-68-2",0.667],["nekdaw_films-164",1.5],["nekdaw_films-28",0.667],["nekdaw_films-39",1.5],["nekdaw_films-24-2",1.5],["nekdaw_films-79 (2)",0.667],["nekdaw_films-179",1.5],["nekdaw_films-11 (2)",1.5],["nekdaw_films-193",1.5],["nekdaw_films-77",0.667],["nekdaw_films-89",0.667],["nekdaw_films-212",1.5],["nekdaw_films-194",0.667],["nekdaw_films-81 (2)",0.667],["nekdaw_films-57",1.5],["nekdaw_films-106 (2)",0.667],["nekdaw_films-36",1.5],["nekdaw_films-109 (2)",1.5],["nekdaw_films-92",0.667],["nekdaw_films-183",0.667],["nekdaw_films-42",1.5],["nekdaw_films-2 - Copy",1.5],["nekdaw_films-8-2",1.5],["nekdaw_films-93",0.667],["nekdaw_films-99 (2)",1.5],["nekdaw_films-113",0.667],["nekdaw_films-171",0.667],["nekdaw_films-37 (2)",0.667],["nekdaw_films-29-2",1.5],["nekdaw_films-104 (2)",1.5],["nekdaw_films-87",0.667],["nekdaw_films-83",0.667],["nekdaw_films-95 (2)",1.5],["nekdaw_films-35",1.5],["nekdaw_films-84 (2)",1.5],["nekdaw_films-43",1.5],["nekdaw_films-192",1.5],["nekdaw_films-187",0.667],["nekdaw_films-87 (2)",0.667],["nekdaw_films-53",0.667],["nekdaw_films-213",1.5],["nekdaw_films-157",1.5],["nekdaw_films-107",0.667],["nekdaw_films-168",1.5],["nekdaw_films-175",1.5],["nekdaw_films-21 (2)",1.5],["nekdaw_films-159",1.5],["nekdaw_films-207",1.5],["nekdaw_films-60 (2)",1.5],["nekdaw_films-27 - Copy",1.5],["nekdaw_films-117",0.667],["nekdaw_films-10 (2)",0.667],["nekdaw_films-115",0.667],["nekdaw_films-198",0.667],["nekdaw_films-269",1.5],["nekdaw_films-32",1.5],["nekdaw_films-64",0.667],["nekdaw_films-17-2",1.5],["nekdaw_films-196",0.667],["nekdaw_films-88 (2)",0.667],["nekdaw_films-143",1.5],["nekdaw_films-205",1.5],["nekdaw_films-199",1.5],["nekdaw_films-127",0.667],["nekdaw_films-206",1.5],["nekdaw_films-218",1.5],["nekdaw_films-46 (2)",1.5],["nekdaw_films-6 (2)",1.5],["nekdaw_films-48",1.5],["nekdaw_films-266",1.5],["nekdaw_films-54-2",1.5],["nekdaw_films-2-2",1.5],["nekdaw_films-185",0.667],["nekdaw_films-73",0.667],["nekdaw_films-14-2",1.5],["nekdaw_films-7",1.5]];
+const $ = id => document.getElementById(id);
+let cur = 0, timer;
+
+P.forEach(([n, r], i) => {
+  const b = document.createElement('button');
+  b.className = 'ph';
+  b.style.setProperty('--r', r);
+  b.innerHTML = `<img loading="lazy" src="images/thumbnails/${n}.jpg" alt="Photo ${i + 1}">`;
+  b.onclick = () => zoomOpen(i);
+  $('grid').append(b);
+});
+
+function show(i) {
+  cur = (i + P.length) % P.length;
+  const n = P[cur][0];
+  $('big').src = `images/large/${n}.jpg`;
+  $('big').alt = `Photo ${cur + 1}`;
+  $('dl').href = `https://github.com/nekdawfilms/chrismas-part-2/releases/download/v1/${n.replace(/[^\w.-]+/g, '_').replace(/^[_.]+|[_.]+$/g, '')}.jpg`;
+  $('count').textContent = `${cur + 1} of ${P.length}`;
+  if (!$('box').open) { $('box').showModal(); $('box').offsetWidth; $('box').classList.add('lit'); }
+}
+
+// transform that puts the big photo exactly over its thumbnail
+function overThumb(i) {
+  const t = document.querySelectorAll('.ph')[i].getBoundingClientRect(), b = $('big').getBoundingClientRect();
+  const w = Math.min(b.width, b.height * P[i][1]);
+  return `translate(${t.x + t.width / 2 - b.x - b.width / 2}px, ${t.y + t.height / 2 - b.y - b.height / 2}px) scale(${t.width / w})`;
+}
+const ms = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+
+// open with the already loaded thumbnail so there is no wait, then sharpen
+function zoomOpen(i) {
+  show(i);
+  const big = $('big'), large = big.getAttribute('src');
+  big.src = `images/thumbnails/${P[i][0]}.jpg`;
+  const grow = big.animate({ transform: [overThumb(i), 'none'] }, { duration: ms(), easing: 'cubic-bezier(.3,0,.2,1)' });
+  const full = new Image();
+  full.src = large;
+  Promise.all([full.decode(), grow.finished]).then(() => { if (cur === i && $('box').open) big.src = large; }).catch(() => {});
+}
+
+let closing = false;
+function zoomClose() {
+  if (closing) return;
+  closing = true;
+  stop();
+  const tile = document.querySelectorAll('.ph')[cur], r = tile.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > innerHeight) tile.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const shrink = $('big').animate({ transform: ['none', overThumb(cur)] }, { duration: ms(), easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  $('box').classList.remove('lit');
+  // a timer, not onfinish: a cancelled animation never fires it and the viewer would stay stuck
+  setTimeout(() => { $('box').close(); shrink.cancel(); closing = false; }, ms());
+}
+let run = 0;
+const ghosts = () => document.querySelectorAll('.ghost').forEach(g => g.remove());
+const stop = () => { run++; clearTimeout(timer); ghosts(); $('big').getAnimations().forEach(a => a.cancel()); };
+// slideshow: 1s per photo, slow zoom, blurred swipe from the previous one
+async function slide(i, id) {
+  const next = new Image();
+  next.src = `images/large/${P[(i + P.length) % P.length][0]}.jpg`;
+  await next.decode().catch(() => {});
+  if (id !== run) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const big = $('big');
+  ghosts();
+  let old;
+  if ($('box').open && !still) {
+    old = big.cloneNode();
+    old.removeAttribute('id');
+    old.className = 'ghost';
+    old.style.transform = getComputedStyle(big).transform;
+    big.before(old);
+  }
+  big.getAnimations().forEach(a => a.cancel());
+  show(i);
+  await big.decode().catch(() => {});
+  if (id !== run) return;
+  if (!still) {
+    big.animate({ transform: ['scale(1)', 'scale(1.12)'] }, { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+    if (old) big.animate({ translate: ['100vw 0', '0 0'], filter: ['blur(28px)', 'blur(0px)'] }, { duration: 450, easing: 'cubic-bezier(.3,0,.2,1)' });
+    if (old) old.animate({ translate: ['0 0', '-100vw 0'], filter: ['blur(0px)', 'blur(28px)'] }, { duration: 450, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' }).onfinish = () => old.remove();
+  }
+  timer = setTimeout(() => slide(cur + 1, id), 1000);
+}
+$('prev').onclick = () => { stop(); show(cur - 1); };
+$('next').onclick = () => { stop(); show(cur + 1); };
+$('close').onclick = zoomClose;
+$('box').oncancel = e => { e.preventDefault(); zoomClose(); };
+$('box').onclose = () => { stop(); $('box').classList.remove('lit'); };
+$('box').onkeydown = e => { if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'ArrowRight') $('next').click(); };
+$('play').onclick = () => { stop(); slide(0, run); };
+// finger swipe: the photo follows the finger, then slides to the next or previous one
+let x0 = null, y0, dx = 0;
+$('box').addEventListener('touchstart', e => {
+  x0 = e.touches.length === 1 ? e.touches[0].clientX : null;  // two fingers = pinch zoom
+  if (x0 === null) return;
+  y0 = e.touches[0].clientY;
+  dx = 0;
+}, { passive: true });
+$('box').addEventListener('touchmove', e => {
+  if (x0 === null || e.touches.length > 1) return;
+  const x = e.touches[0].clientX - x0;
+  if (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.touches[0].clientY - y0)) return;
+  if (!dx) stop();
+  dx = x;
+  $('big').style.translate = `${dx}px 0`;
+}, { passive: true });
+const release = () => {
+  const moved = dx, big = $('big');
+  x0 = null;
+  dx = 0;
+  if (!moved) return;
+  big.style.translate = '';
+  const opts = { duration: ms() && 260, easing: 'ease-out' };
+  if (Math.abs(moved) < 50) return void big.animate({ translate: [`${moved}px 0`, '0 0'] }, opts);
+  const dir = moved < 0 ? 1 : -1;
+  const old = big.cloneNode();
+  old.removeAttribute('id');
+  old.className = 'ghost';
+  big.before(old);
+  show(cur + dir);
+  const i = cur, large = big.getAttribute('src'), full = new Image();
+  big.src = `images/thumbnails/${P[i][0]}.jpg`;
+  full.src = large;
+  full.decode().then(() => { if (cur === i) big.src = large; }).catch(() => {});
+  big.animate({ translate: [`${dir * innerWidth + moved}px 0`, '0 0'] }, opts);
+  old.animate({ translate: [`${moved}px 0`, `${-dir * innerWidth}px 0`] }, { ...opts, fill: 'forwards' });
+  setTimeout(() => old.remove(), opts.duration);
+};
+$('box').addEventListener('touchend', release);
+$('box').addEventListener('touchcancel', release);
+$('share').onclick = () => {
+  if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
+  else navigator.clipboard.writeText(location.href).then(() => alert('Link copied'));
+};
+document.documentElement.classList.add('js');
+// watch the parent: the popping element itself moves, which would flicker at the edge
+document.querySelectorAll('#cover, #gallery header').forEach(box => new IntersectionObserver(([e]) =>
+  box.querySelectorAll('.pop').forEach(el => el.classList.toggle('in', e.isIntersecting)), { threshold: .2 }).observe(box));
+</script>
+</body>
+</html>
